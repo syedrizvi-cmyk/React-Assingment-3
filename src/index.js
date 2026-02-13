@@ -1,13 +1,22 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
 import reportWebVitals from './reportWebVitals';
+import AuthStatus from './AuthStatus';
+import App from './App';
+import App1 from "./App1";
+import { ThemeProvider } from './ThemeContext';
+import { UserProvider } from "./UserContext";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <AuthStatus />
+    <ThemeProvider>
+        <App />
+    </ThemeProvider>
+     <UserProvider>
+      <App1 />
+    </UserProvider>
   </React.StrictMode>
 );
 
